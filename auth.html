@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/website/assets/auth-BoSxNBo0.js"></script>
-  <link rel="modulepreload" crossorigin href="/website/assets/consent-DrOk5ZET.js">
+  <script type="module" crossorigin src="/website/assets/auth-CkZVeT5d.js"></script>
+  <link rel="modulepreload" crossorigin href="/website/assets/consent-CrhDwgeD.js">
   <link rel="modulepreload" crossorigin href="/website/assets/session-CNf39Bg8.js">
-  <link rel="stylesheet" crossorigin href="/website/assets/consent-1HWMnMco.css">
+  <link rel="stylesheet" crossorigin href="/website/assets/consent-D0wyIx3v.css">
 </head>
 <body class="auth-body">
 <header class="site-header">
@@ -24,16 +24,20 @@
 <main class="auth-main">
   <!-- Step 1: phone or email (log in and sign up share this, like the apps) -->
   <form class="auth-card" id="step-id" novalidate>
-    <h1 id="id-title">What’s your phone number or email?</h1>
-    <div class="auth-field-row">
-      <label class="country" id="country-wrap"><span class="sr">Country code</span><select id="country"></select></label>
-      <label class="auth-input grow"><span class="sr">Phone number or email</span>
-        <input id="identity" autocomplete="username" inputmode="text" placeholder="Enter phone number or email" required>
+    <h1 id="id-title">What’s your phone number?</h1>
+    <div class="auth-field-row" id="phone-row">
+      <label class="country"><span class="sr">Country code</span><select id="country"></select></label>
+      <label class="auth-input grow"><span class="sr">Phone number</span>
+        <input id="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Phone number">
       </label>
     </div>
+    <label class="auth-input" id="email-row" hidden><span class="sr">Email</span>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address">
+    </label>
     <p class="auth-error" id="id-error" role="alert"></p>
     <button type="submit" class="btn btn-navy btn-block">Continue</button>
-    <p class="auth-fine">By continuing, you agree to get a verification code by SMS, WhatsApp or email. Message and data rates may apply.</p>
+    <button type="button" class="link-switch" id="switch">Use email instead</button>
+    <p class="auth-fine" id="id-fine">By continuing, you agree to get a verification code by SMS or WhatsApp. Message and data rates may apply.</p>
   </form>
 
   <!-- Step 2: code -->
