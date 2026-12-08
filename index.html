@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Private preview: keep search engines out until launch. Remove this line when it replaces tyende.com. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Tyende — rides, deliveries and moves, built for Africa</title>
+<meta name="claude:search" content="Private preview of the Tyende website homepage: a rideshare, package delivery and truck rental site for African cities. Visitors pick a city, enter pickup and drop-off, and see fare estimates with a price breakdown; drivers compare pay-per-trip and pass earnings. Navy and yellow design like a ride-hailing landing page.">
+<meta name="description" content="See your price before you book. Pay with cash, card or mobile money. Rides, package delivery and trucks in Lagos, Accra, Nairobi, Kigali, Lusaka, Lilongwe and Conakry.">
+<link rel="icon" href="/website/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/website/assets/index-BzBFdpSE.js"></script>
+  <link rel="stylesheet" crossorigin href="/website/assets/index-f7gBF14e.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="#top" class="logo" aria-label="Tyende home"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 41 40.5393" fill="none"><path d="M0 0H13.7114L27.2631 20.0836V0L41 0.0062V13.5235L27.4993 20.2938L40.9936 26.9652V40.5329L27.2801 40.5393L27.2567 20.424L13.7177 40.5329H0V27.0345L26.9439 20.3673L0 13.5298V0Z" fill="currentColor"/></svg>tyende</a>
+    <div class="nav-panel" id="site-nav">
+      <nav aria-label="Main" class="nav-main">
+        <a href="#book">Ride</a><a href="#drive">Drive</a><a href="#services">Deliver</a><a href="#services">Move</a><a href="#safety">Safety</a><a href="#help">Help</a>
+      </nav>
+      <div class="nav-side">
+        <label class="city-pick"><span class="sr">Your city</span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/></svg>
+          <select id="city"></select>
+        </label>
+      </div>
+    </div>
+    <div class="header-auth">
+      <a class="link-light" data-app="rider" href="#">Log in</a>
+      <a class="btn btn-yellow btn-sm" data-app="rider" href="#">Sign up</a>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr">Menu</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<!-- Hero + booking -->
+<section class="hero" id="book">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill pill-yellow-soft">Africa’s own ride</span>
+      <h1>Rides built for Africa. <span class="yellow">Finally.</span></h1>
+      <p class="lede">Know your fare before you book. Pay with cash, card or mobile money. Ride with verified drivers, send packages or move your belongings — all in one app.</p>
+
+      <form class="book-card" id="book-form" novalidate>
+        <div class="tabs" role="tablist" aria-label="What do you need?">
+          <button type="button" role="tab" class="tab" data-kind="ride" aria-selected="true">Ride</button>
+          <button type="button" role="tab" class="tab" data-kind="parcel" aria-selected="false">Package</button>
+          <button type="button" role="tab" class="tab" data-kind="move" aria-selected="false">Truck</button>
+        </div>
+
+        <div class="field">
+          <span class="dot dot-green" aria-hidden="true"></span>
+          <label for="pickup" class="sr">Pickup</label>
+          <input id="pickup" autocomplete="off" placeholder="Pickup location" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pickup-list">
+          <button type="button" class="icon-btn" id="locate" aria-label="Use my current location">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          </button>
+          <ul class="suggest" id="pickup-list" role="listbox" hidden></ul>
+        </div>
+        <div class="field">
+          <span class="dot dot-square" aria-hidden="true"></span>
+          <label for="dropoff" class="sr">Drop-off</label>
+          <input id="dropoff" autocomplete="off" placeholder="Where to?" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dropoff-list">
+          <ul class="suggest" id="dropoff-list" role="listbox" hidden></ul>
+        </div>
+        <div class="book-row">
+          <label class="when"><span class="sr">When</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <select id="when"><option value="now">Now</option><option value="later">Later</option></select>
+          </label>
+          <button type="submit" class="btn btn-navy grow" id="see-prices">See prices</button>
+        </div>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        <p class="fine">The price you see is the price you pay. No surge pricing, ever.</p>
+      </form>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-map" role="img" aria-label="Map"></div>
+      <img class="hero-car" src="/website/img/yellow-car.png" alt="">
+      <div class="live-tag"><span class="dot dot-green" aria-hidden="true"></span><span id="live-note">Drivers near you</span></div>
+      <div class="quote-card" aria-live="polite">
+        <div class="quote-head"><strong id="quote-title">Example trip</strong><span id="quote-note">9 km</span></div>
+        <ul class="options" id="options"></ul>
+        <button type="button" class="link-btn" id="breakdown-btn" aria-expanded="false" aria-controls="breakdown">See what’s in the price</button>
+        <div class="breakdown" id="breakdown" hidden></div>
+        <div class="pay-chips" id="pay-chips"></div>
+        <a class="btn btn-navy" id="continue" data-app="rider" href="#" hidden>Continue in the app</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="city-strip">
+  <div class="wrap strip-row">
+    <span class="eyebrow">Ride with us in</span>
+    <div class="strip-cities" id="strip-cities"></div>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="section">
+  <div class="wrap stack-48">
+    <div class="split-head">
+      <h2>Built around how our cities actually move.</h2>
+      <p class="muted-lg">Not a copy of an app made for somewhere else. Every detail starts with riders and drivers here.</p>
+    </div>
+    <div class="grid-4">
+      <article class="feature"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V7H4v10h8"/><path d="M4 11h16"/><path d="M16 19l2 2 4-4"/></svg><h3>One price, up front</h3><p>Fare, levies and tax shown before you book. No surge when it rains or the roads jam.</p></article>
+      <article class="feature"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Pay the way you pay</h3><p>Cash, card, bank transfer or mobile money. No card needed to get started.</p></article>
+      <article class="feature"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg><h3>Safe by design</h3><p>Checked drivers and documents, a PIN to start every trip, and live trip sharing with family.</p></article>
+      <article class="feature"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/></svg><h3>Pickup on the exact spot</h3><p>Drop a pin on the right gate or junction, even where street names are rough.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="compare" role="table" aria-label="Tyende compared with what you’re used to">
+      <div class="compare-row compare-head" role="row"><div role="columnheader">What matters on a ride</div><div role="columnheader" class="us">With Tyende</div><div role="columnheader">What you’re used to</div></div>
+      <div class="compare-row" role="row"><div role="rowheader">Price when it rains or roads jam</div><div role="cell" class="us">The same upfront price</div><div role="cell">Surge pricing</div></div>
+      <div class="compare-row" role="row"><div role="rowheader">Starting the trip</div><div role="cell" class="us">Your PIN, every trip</div><div role="cell">Optional, if at all</div></div>
+      <div class="compare-row" role="row"><div role="rowheader">Finding you</div><div role="cell" class="us">Pin the exact gate or junction</div><div role="cell">Street address only</div></div>
+      <div class="compare-row" role="row"><div role="rowheader">Drivers keep</div><div role="cell" class="us">85% per trip, or 100% with a pass</div><div role="cell">Often 70–75%</div></div>
+      <div class="compare-row" role="row"><div role="rowheader">Help</div><div role="cell" class="us">Real people in your city</div><div role="cell">Forms and chatbots</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section bg-soft" id="services">
+  <div class="wrap stack-40">
+    <h2>One app for everything that moves.</h2>
+    <div class="grid-3">
+      <article class="service">
+        <div class="service-art"><img src="/website/img/car-white.png" alt="White car"><img src="/website/img/bike.png" alt="Motorbike"></div>
+        <div class="service-body"><h3>Ride</h3><p>Bike, Ride, Comfort, Pro and XL. Book now or up to a week ahead, with your driver lined up the night before.</p><a class="btn btn-navy btn-pill" href="#book" data-tab="ride">See prices</a></div>
+      </article>
+      <article class="service">
+        <img class="service-photo" src="/website/img/courier-banner.jpg" alt="Courier handing over a package">
+        <div class="service-body"><h3>Send a package</h3><p>Same-day delivery across the city. You get a photo and the name of who received it.</p><a class="btn btn-navy btn-pill" href="#book" data-tab="parcel">Price a delivery</a></div>
+      </article>
+      <article class="service">
+        <img class="service-photo" src="/website/img/truck-banner.jpg" alt="Truck for moving">
+        <div class="service-body"><h3>Rent a truck</h3><p>Vans and trucks for moving home or stock, with loaders and packing if you need them.</p><a class="btn btn-navy btn-pill" href="#book" data-tab="move">Get a moving quote</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section">
+  <div class="wrap stack-48">
+    <h2>How a ride works</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><strong>Set your pickup</strong><span>We fill it in from your location. Tap to change it or drop a pin.</span></li>
+      <li><span class="num">2</span><strong>See your price</strong><span>Every option, with arrival time and the full fare, before you book.</span></li>
+      <li><span class="num">3</span><strong>Meet your driver</strong><span>Track them live, chat or call, and check the plate as they arrive.</span></li>
+      <li><span class="num">4</span><strong>Share your PIN</strong><span>The trip only starts with your 4-digit PIN, so you’re in the right car.</span></li>
+      <li><span class="num">5</span><strong>Pay, rate, tip</strong><span>Cash or in-app. Rate your driver and add a tip if you like.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Drive -->
+<section class="section bg-navy" id="drive">
+  <div class="wrap drive-grid">
+    <img class="drive-photo" src="/website/img/welcome.jpg" alt="A hand holding a phone with the Tyende Driver app">
+    <div class="stack-28">
+      <span class="pill pill-yellow">TYENDE DRIVER</span>
+      <h2 class="on-dark big">Drive on your time. Keep more of every fare.</h2>
+      <p class="lede">Keep 85% of every fare, or buy a pass and keep all of it. Slide to see which pays you more.</p>
+      <div class="calc">
+        <div class="calc-head"><label for="earn">Fares you take in a day</label><strong id="earn-out"></strong></div>
+        <input id="earn" type="range">
+        <div class="calc-grid">
+          <div class="calc-box" id="box-trip"><span>Pay per trip (<span id="fee-pct"></span>)</span><strong id="keep-trip"></strong><small>you keep</small></div>
+          <div class="calc-box" id="box-pass"><span>Day pass (<span id="pass-price"></span>)</span><strong id="keep-pass"></strong><small>you keep</small></div>
+        </div>
+        <p class="calc-note" id="calc-note"></p>
+      </div>
+      <ul class="ticks">
+        <li>See what you keep, per km and per hour, before you accept</li>
+        <li>Choose how far you’ll go for a pickup, and head home with trips on the way</li>
+        <li>Reserve tomorrow’s bookings tonight</li>
+        <li>Sign up on your phone; we check your documents fast</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-yellow btn-lg" data-app="driver" href="#">Sign up to drive</a>
+        <a class="btn btn-ghost btn-lg" href="#faq-drive">What you’ll need</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Safety -->
+<section class="section" id="safety">
+  <div class="wrap safety-grid">
+    <div class="stack-20">
+      <h2>Safety on every trip, not an afterthought.</h2>
+      <p class="muted-lg">Our team checks every driver, car and document before the first trip, and again when papers expire.</p>
+    </div>
+    <div class="grid-2">
+      <div class="safe-card"><strong>Trip PIN</strong><p>Your ride starts only when you give the driver your PIN.</p></div>
+      <div class="safe-card"><strong>Share your trip</strong><p>Family can follow your car live until you arrive.</p></div>
+      <div class="safe-card"><strong>Emergency button</strong><p>Calls local emergency services with your location.</p></div>
+      <div class="safe-card"><strong>People, not bots</strong><p>Report a problem and a real person on our team follows it up.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-tight" id="help">
+  <div class="wrap faq-grid">
+    <div class="stack-16">
+      <h2>Questions, answered.</h2>
+      <p class="muted-lg">Still stuck? Our support team is made up of real people in your city.</p>
+      <a class="text-link" href="mailto:support@tyende.com">Contact support</a>
+    </div>
+    <div class="faq" id="faq">
+      <details open><summary>Do I need a bank card to ride?</summary><p>No. Pay the driver in cash, or pay in the app by card, bank transfer or mobile money where it’s available. Your choice, every trip.</p></details>
+      <details><summary>How is my price worked out?</summary><p>From the distance and time of your trip, plus any city levy and tax, all shown before you book. The price you accept is the price you pay. We never add surge pricing.</p></details>
+      <details><summary>What is the trip PIN?</summary><p>A 4-digit code in your app. Your driver asks for it before starting the trip, so you know you’re in the right car.</p></details>
+      <details><summary>Can I book a ride for later?</summary><p>Yes, up to a week ahead. A driver reserves your trip ahead of time, and you see who’s lined up in the app.</p></details>
+      <details id="faq-drive"><summary>What do I need to drive with Tyende?</summary><p>A driver’s licence, a national ID, insurance for your vehicle and a home address. Some cities need a local permit too. Cars must be 2014 or newer. You sign up on your phone and our team checks your documents.</p></details>
+      <details><summary>How do I get paid as a driver?</summary><p>Riders who pay cash pay you directly. In-app payments go to your Tyende wallet. Choose pay-per-trip (keep 85%) or a pass (keep 100%).</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Apps -->
+<section class="section-tight" id="app">
+  <div class="wrap">
+    <div class="app-band">
+      <div class="stack-14">
+        <h2>It’s easier in the apps</h2>
+        <p>Try the rider and driver apps in your browser now. Store links arrive at launch.</p>
+      </div>
+      <div class="app-cards">
+        <a class="app-card" data-app="rider" href="#"><span class="app-icon" aria-hidden="true">T</span><span><strong>Tyende</strong><small>Ride, send, move</small></span></a>
+        <a class="app-card dark" data-app="driver" href="#"><span class="app-icon yellow-bg" aria-hidden="true">T</span><span><strong>Tyende Driver</strong><small>Drive and earn</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="stack-10">
+        <h2 class="on-dark">Fair rides. Real earnings. <span class="yellow">Built for us.</span></h2>
+        <p>2% of every fare goes to a local development fund in the city where you ride.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-yellow" data-app="rider" href="#">Get the Tyende app</a>
+        <a class="btn btn-ghost" data-app="driver" href="#">Drive with Tyende</a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <nav aria-label="Company"><strong>Company</strong><a href="#top">About us</a><a href="#top">Newsroom</a><a href="#top">Careers</a><a href="#top">Development fund</a></nav>
+      <nav aria-label="Products"><strong>Products</strong><a href="#book">Ride</a><a href="#drive">Drive</a><a href="#services">Send a package</a><a href="#services">Rent a truck</a></nav>
+      <nav aria-label="Safety and help"><strong>Safety &amp; help</strong><a href="#safety">Safety centre</a><a href="#help">Help centre</a><a href="mailto:support@tyende.com">Contact us</a></nav>
+    </div>
+    <div class="footer-mark"><span aria-hidden="true">tyende</span><img src="/website/img/yellow-car.png" alt=""></div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Tyende</span><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Accessibility</a>
+      <div class="socials"><a href="#top">Instagram</a><a href="#top">X</a><a href="#top">LinkedIn</a><a href="#top">TikTok</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
