@@ -12,8 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/website/assets/index-BzBFdpSE.js"></script>
-  <link rel="stylesheet" crossorigin href="/website/assets/index-f7gBF14e.css">
+  <script type="module" crossorigin src="/website/assets/index-BsgoK0L0.js"></script>
+  <link rel="modulepreload" crossorigin href="/website/assets/consent-DrOk5ZET.js">
+  <link rel="modulepreload" crossorigin href="/website/assets/session-CNf39Bg8.js">
+  <link rel="stylesheet" crossorigin href="/website/assets/consent-1HWMnMco.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,9 +34,9 @@
         </label>
       </div>
     </div>
-    <div class="header-auth">
-      <a class="link-light" data-app="rider" href="#">Log in</a>
-      <a class="btn btn-yellow btn-sm" data-app="rider" href="#">Sign up</a>
+    <div class="header-auth" id="header-auth">
+      <a class="link-light" href="auth.html?mode=login">Log in</a>
+      <a class="btn btn-yellow btn-sm" href="auth.html?mode=signup">Sign up</a>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr">Menu</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -95,7 +97,7 @@
         <button type="button" class="link-btn" id="breakdown-btn" aria-expanded="false" aria-controls="breakdown">See what’s in the price</button>
         <div class="breakdown" id="breakdown" hidden></div>
         <div class="pay-chips" id="pay-chips"></div>
-        <a class="btn btn-navy" id="continue" data-app="rider" href="#" hidden>Continue in the app</a>
+        <a class="btn btn-navy" id="continue" href="auth.html?mode=signup" hidden>Continue to book</a>
       </div>
     </div>
   </div>
@@ -196,7 +198,7 @@
         <li>Sign up on your phone; we check your documents fast</li>
       </ul>
       <div class="btn-row">
-        <a class="btn btn-yellow btn-lg" data-app="driver" href="#">Sign up to drive</a>
+        <a class="btn btn-yellow btn-lg" href="auth.html?mode=signup&amp;role=driver">Sign up to drive</a>
         <a class="btn btn-ghost btn-lg" href="#faq-drive">What you’ll need</a>
       </div>
     </div>
@@ -264,7 +266,7 @@
       </div>
       <div class="btn-row">
         <a class="btn btn-yellow" data-app="rider" href="#">Get the Tyende app</a>
-        <a class="btn btn-ghost" data-app="driver" href="#">Drive with Tyende</a>
+        <a class="btn btn-ghost" href="auth.html?mode=signup&amp;role=driver">Drive with Tyende</a>
       </div>
     </div>
     <div class="footer-cols">
@@ -274,7 +276,7 @@
     </div>
     <div class="footer-mark"><span aria-hidden="true">tyende</span><img src="/website/img/yellow-car.png" alt=""></div>
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Tyende</span><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Accessibility</a>
+      <span>© <span id="year"></span> Tyende</span><a href="#top">Privacy</a><a href="#top">Terms</a><a href="cookies.html">Cookie policy</a><button type="button" class="link-plain" data-cookie-settings>Cookie settings</button><a href="#top">Accessibility</a>
       <div class="socials"><a href="#top">Instagram</a><a href="#top">X</a><a href="#top">LinkedIn</a><a href="#top">TikTok</a></div>
     </div>
   </div>

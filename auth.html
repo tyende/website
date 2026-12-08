@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Log in or sign up — Tyende</title>
+<link rel="icon" href="/website/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/website/assets/auth-BoSxNBo0.js"></script>
+  <link rel="modulepreload" crossorigin href="/website/assets/consent-DrOk5ZET.js">
+  <link rel="modulepreload" crossorigin href="/website/assets/session-CNf39Bg8.js">
+  <link rel="stylesheet" crossorigin href="/website/assets/consent-1HWMnMco.css">
+</head>
+<body class="auth-body">
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="./" class="logo" aria-label="Tyende home"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 41 40.5393" fill="none"><path d="M0 0H13.7114L27.2631 20.0836V0L41 0.0062V13.5235L27.4993 20.2938L40.9936 26.9652V40.5329L27.2801 40.5393L27.2567 20.424L13.7177 40.5329H0V27.0345L26.9439 20.3673L0 13.5298V0Z" fill="currentColor"/></svg>tyende</a>
+  </div>
+</header>
+
+<main class="auth-main">
+  <!-- Step 1: phone or email (log in and sign up share this, like the apps) -->
+  <form class="auth-card" id="step-id" novalidate>
+    <h1 id="id-title">What’s your phone number or email?</h1>
+    <div class="auth-field-row">
+      <label class="country" id="country-wrap"><span class="sr">Country code</span><select id="country"></select></label>
+      <label class="auth-input grow"><span class="sr">Phone number or email</span>
+        <input id="identity" autocomplete="username" inputmode="text" placeholder="Enter phone number or email" required>
+      </label>
+    </div>
+    <p class="auth-error" id="id-error" role="alert"></p>
+    <button type="submit" class="btn btn-navy btn-block">Continue</button>
+    <p class="auth-fine">By continuing, you agree to get a verification code by SMS, WhatsApp or email. Message and data rates may apply.</p>
+  </form>
+
+  <!-- Step 2: code -->
+  <form class="auth-card" id="step-code" novalidate hidden>
+    <h1>Enter the 4-digit code sent to <span id="code-dest"></span></h1>
+    <div class="code-boxes" id="code-boxes">
+      <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+      <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+      <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+      <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+    </div>
+    <p class="auth-preview">Preview: your code is <strong>1234</strong>.</p>
+    <p class="auth-error" id="code-error" role="alert"></p>
+    <div class="auth-row">
+      <button type="button" class="btn btn-plain" id="code-back">Back</button>
+      <button type="button" class="btn btn-plain" id="resend" disabled>Resend code</button>
+    </div>
+    <button type="submit" class="btn btn-navy btn-block">Next</button>
+  </form>
+
+  <!-- Step 3: new accounts only -->
+  <form class="auth-card" id="step-name" novalidate hidden>
+    <h1 id="name-title">What’s your name?</h1>
+    <p class="auth-sub">Your driver sees your first name.</p>
+    <div class="auth-field-row">
+      <label class="auth-input grow"><span class="sr">First name</span><input id="first" autocomplete="given-name" placeholder="First name" required></label>
+      <label class="auth-input grow"><span class="sr">Last name</span><input id="last" autocomplete="family-name" placeholder="Last name"></label>
+    </div>
+    <label class="auth-input" id="extra-wrap"><span class="sr" id="extra-label">Email</span><input id="extra" placeholder="Email (for receipts)"></label>
+    <label class="auth-check"><input type="checkbox" id="terms"> <span>I agree to Tyende’s <a href="./#top">Terms</a> and <a href="./#top">Privacy notice</a>, and I’m 18 or older.</span></label>
+    <p class="auth-error" id="name-error" role="alert"></p>
+    <button type="submit" class="btn btn-navy btn-block">Create account</button>
+  </form>
+
+  <!-- Done -->
+  <section class="auth-card" id="step-done" hidden aria-live="polite">
+    <div class="done-tick" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h1 id="done-title">Welcome</h1>
+    <p class="auth-sub" id="done-sub"></p>
+    <a class="btn btn-navy btn-block" id="done-main" href="./#book">Book a ride</a>
+    <a class="btn btn-plain btn-block" id="done-app" href="#" target="_blank" rel="noopener">Open the app</a>
+  </section>
+</main>
+</body>
+</html>
