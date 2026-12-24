@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-P2Xu9kJm.js";import{n as e}from"./stores-VYdBsfuq.js";var t=new URLSearchParams(location.search).get(`app`)===`driver`?`driver`:`rider`;location.replace(e(t)??`/website/#app`);

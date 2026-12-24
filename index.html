@@ -12,11 +12,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/website/assets/index-PmQeF_Wz.js"></script>
-  <link rel="modulepreload" crossorigin href="/website/assets/i18n-DBBqw9H4.js">
+  <script type="module" crossorigin src="/website/assets/index-B_JmpRuy.js"></script>
+  <link rel="modulepreload" crossorigin href="/website/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/website/assets/src-DxP2Z5Id.js">
+  <link rel="modulepreload" crossorigin href="/website/assets/i18n-BtYKOoCk.js">
   <link rel="modulepreload" crossorigin href="/website/assets/session-CtyTF7SK.js">
+  <link rel="modulepreload" crossorigin href="/website/assets/geo-DD8OvwLd.js">
+  <link rel="modulepreload" crossorigin href="/website/assets/stores-VYdBsfuq.js">
   <link rel="modulepreload" crossorigin href="/website/assets/money-C1oKe7-E.js">
-  <link rel="stylesheet" crossorigin href="/website/assets/i18n-8yUXuJmn.css">
+  <link rel="stylesheet" crossorigin href="/website/assets/i18n-qAmgRtZ2.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -243,14 +247,37 @@
 <!-- Apps -->
 <section class="section-tight" id="app">
   <div class="wrap">
-    <div class="app-band">
-      <div class="stack-14">
-        <h2>It’s easier in the apps</h2>
-        <p>Try the rider and driver apps in your browser now. Store links arrive at launch.</p>
+    <div class="get-app">
+      <div class="stack-20">
+        <span class="pill pill-yellow-soft" id="app-pill">Coming soon to iPhone and Android</span>
+        <h2 class="on-dark">Better on the app.</h2>
+        <p class="get-lead">Book in two taps, watch your driver arrive, and share your trip live with family.</p>
+        <ul class="get-ticks">
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Live tracking and trip alerts</li>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Your saved places and wallet</li>
+          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Your PIN to start every trip</li>
+        </ul>
+        <div class="get-qr" id="get-qr" hidden><span class="qr-box" id="qr-box"></span><span>On a computer?<br>Scan with your phone camera.</span></div>
       </div>
-      <div class="app-cards">
-        <a class="app-card" data-app="rider" href="#"><span class="app-icon" aria-hidden="true">T</span><span><strong>Tyende</strong><small>Ride, send, move</small></span></a>
-        <a class="app-card dark" data-app="driver" href="#"><span class="app-icon yellow-bg" aria-hidden="true">T</span><span><strong>Tyende Driver</strong><small>Drive and earn</small></span></a>
+      <div class="get-apps">
+      <div class="appbox">
+        <img src="/website/img/app-rider.png" width="64" height="64" alt="">
+        <div class="appbox-name"><strong>Tyende</strong><small>Ride, send, move</small></div>
+        <div class="badges">
+          <a class="store-badge" data-store="rider:ios" href="#" aria-label="Get Tyende on the App Store"><svg aria-hidden="true" width="20" height="24" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store-badge" data-store="rider:android" href="#" aria-label="Get Tyende on Google Play"><svg aria-hidden="true" width="20" height="22" viewBox="0 0 24 26"><path d="M1.2.6 13.4 12.8 1.2 25.1C.8 24.8.6 24.3.6 23.7V2C.6 1.4.8.9 1.2.6z" fill="#00D7FE"/><path d="M17.5 16.9 13.4 12.8l4.1-4.1 4.9 2.8c1.4.8 1.4 2.1 0 2.9z" fill="#FFCE00"/><path d="M17.5 16.9 13.4 12.8 1.2 25.1c.5.5 1.2.5 2.1 0z" fill="#FF3A44"/><path d="M17.5 8.7 3.3.6C2.4.1 1.7.1 1.2.6l12.2 12.2z" fill="#00F076"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+        </div>
+        <p class="soon-note"><span>Coming to the stores at launch.</span> <a data-app="rider" href="#">Try it in your browser</a></p>
+      </div>
+      <div class="appbox drv">
+        <img src="/website/img/app-driver.png" width="64" height="64" alt="">
+        <div class="appbox-name"><strong>Tyende Driver</strong><small>Drive and keep 85% or more</small></div>
+        <div class="badges">
+          <a class="store-badge" data-store="driver:ios" href="#" aria-label="Get Tyende Driver on the App Store"><svg aria-hidden="true" width="20" height="24" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store-badge" data-store="driver:android" href="#" aria-label="Get Tyende Driver on Google Play"><svg aria-hidden="true" width="20" height="22" viewBox="0 0 24 26"><path d="M1.2.6 13.4 12.8 1.2 25.1C.8 24.8.6 24.3.6 23.7V2C.6 1.4.8.9 1.2.6z" fill="#00D7FE"/><path d="M17.5 16.9 13.4 12.8l4.1-4.1 4.9 2.8c1.4.8 1.4 2.1 0 2.9z" fill="#FFCE00"/><path d="M17.5 16.9 13.4 12.8 1.2 25.1c.5.5 1.2.5 2.1 0z" fill="#FF3A44"/><path d="M17.5 8.7 3.3.6C2.4.1 1.7.1 1.2.6l12.2 12.2z" fill="#00F076"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+        </div>
+        <p class="soon-note"><span>Coming to the stores at launch.</span> <a data-app="driver" href="#">Try it in your browser</a></p>
+      </div>
       </div>
     </div>
   </div>

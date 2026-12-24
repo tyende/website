@@ -1,0 +1,1 @@
+var e={rider:{ios:``,android:``},driver:{ios:``,android:``}},t=()=>Object.values(e).some(e=>e.ios||e.android);function n(t,n=navigator.userAgent){let r=e[t];return/iPhone|iPad|iPod/i.test(n)||/Macintosh/.test(n)&&navigator.maxTouchPoints>1?r.ios||null:/Android/i.test(n)&&r.android||null}export{n,t as r,e as t};
